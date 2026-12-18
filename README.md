@@ -1,6 +1,6 @@
 # Computing proximal points of image functions
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TU_USUARIO/ipc-image-functions/blob/main/IPC_experiments.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/c-lemun/ipc-image-functions/blob/main/IPC_experiments.ipynb)
 
 Code for the numerical experiments of
 
@@ -35,20 +35,21 @@ The notebook produces:
 - **Figure 1:** the four panels (QF and NQ, versus $\mu$ and versus $n$) with a common legend;
 - the LaTeX code of both tables, in the format used in the paper.
 
-If the CSV files in `results/` exist, set `RERUN_A = False` and `RERUN_B = False` to reload them
-instead of rerunning the experiments. A full run takes about 1–1.5 hours on Google Colab.
+The CSV files in `results/` contain the timings reported in the paper. By default (`RERUN_A = False`,
+`RERUN_B = False`) the notebook reloads them and reproduces the tables and figure; set both flags to
+`True` to rerun the experiments. A full run takes about 30–40 minutes on Google Colab.
 
 ## Measurement protocol
 
 - 20 instances per configuration, generated from fixed seeds (`numpy.random.default_rng(seed)`,
   seeds `0, ..., 19`), so the problem data are identical on every machine.
+- For each instance, the direct solver (CHOL / DN) is run first, then the iterative solver
+  (CG / NCG) and IPC; each method is run once. For $n \ge 4000$ the direct solvers are run on the
+  first 5 instances only.
 - CG, NCG and IPC are timed until the true relative error $\|x-p\|/\|\hat x-p\|$ falls below
-  $10^{-3}$ and $10^{-6}$; each one is run 5 times per instance and the minimum time is kept.
-  The computation of the error is not included in the measured time.
-- The direct solvers (CHOL, DN) are run once per instance, after the iterative methods, so that
-  the dense matrix never runs right before an iterative method. For $n \ge 4000$ they are run on
-  the first 5 instances only.
-- The case $(\mu, n) = (100, 2000)$ is computed once and shared by both tables.
+  $10^{-3}$ and $10^{-6}$; CHOL and DN are run to machine precision.
+- The case $(\mu, n) = (100, 2000)$ is computed once, in the first experiment, and reused in the
+  second one, so the row $n = 2000$ of Table 2 equals the row $\mu = 100$ of Table 1.
 - Timings depend on the hardware. The results in the paper were obtained on Google Colab
   (Intel Xeon CPU @ 2.00 GHz, one physical core, 12 GB RAM) with Python 3, NumPy and SciPy.
 
