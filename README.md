@@ -64,7 +64,3 @@ If you use this code, please cite the paper:
   note   = {Preprint}
 }
 ```
-
-## License
-
-MIT, see `LICENSE`.
