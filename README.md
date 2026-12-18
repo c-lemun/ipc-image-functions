@@ -32,8 +32,7 @@ The notebook produces:
 
 - **Table 1:** median time for $\mu \in \{0.01, 0.1, 1, 10, 100\}$, $n = 2000$;
 - **Table 2:** median time for $n \in \{250, 500, 1000, 2000, 4000, 8000\}$, $\mu = 100$;
-- **Figure 1:** the four panels (QF and NQ, versus $\mu$ and versus $n$) with a common legend;
-- the LaTeX code of both tables, in the format used in the paper.
+- **Figure 1:** the four panels (QF and NQ, versus $\mu$ and versus $n$) with a common legend.
 
 The CSV files in `results/` contain the timings reported in the paper. By default (`RERUN_A = False`,
 `RERUN_B = False`) the notebook reloads them and reproduces the tables and figure; set both flags to
