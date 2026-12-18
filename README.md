@@ -15,9 +15,9 @@ iterative solvers (conjugate gradient, truncated Newton).
 
 | File | Description |
 |---|---|
-| `IPC_experiments.ipynb` | Algorithm 1, test instances, competing methods and the experiments of Section 5 |
+| `IPC_experiments.ipynb` | Algorithm 1, test instances, and the experiments of Section 5 |
 | `results/` | CSV files with the raw timings (one row per instance, method and tolerance) |
-| `figures/` | Figures of the paper (`times_all.pdf`) and supplementary figures |
+| `figures/` | Figures of the paper (`times_all.pdf`) |
 
 ## Running
 
